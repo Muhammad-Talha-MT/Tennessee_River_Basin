@@ -1,5 +1,6 @@
 """Shared style of the Section 5 figures: Okabe-Ito colors (one per model, the same in every figure), fonts, CSV location, a label-spacing helper
 and an overlap check (fails if text overlaps text, leaves the figure, or sits on a line or dot)."""
+import os
 import re
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 CSV = REPO / "reports" / "section5"
-FIG = REPO / "figures"
+FIG = Path(os.environ.get("FIG_DIR", REPO / "figures"))  # FIG_DIR: write the figures to another folder
 # Journal style: boxed axes, light grid, framed legends, black text, standard distinguishable colors (as in hydrology papers)
 INK, MUTED, LIGHT = "#000000", "#555555", "#E6E6E6"
 plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "pdf.fonttype": 42,
@@ -28,7 +29,7 @@ plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "pdf.fonttype
 COLOR = {"M0": "#C62828", "M1": "#1F78B4", "M2": "#33A02C", "M4": "#6A3D9A", "LSTM": "#FF7F00", "NWM": "#000000", "OBS": "#000000"}
 STYLE = {"M0": "-", "M1": "-", "M2": "-.", "M4": (0, (5, 1.5)), "LSTM": "-", "NWM": "--"}
 WIDTH = {m: 1.3 for m in COLOR} | {"M0": 1.8, "NWM": 1.1}
-DISPLAY = {"M0": "GNN", "M1": "GNN-noIns", "M2": "GNN-noMP", "M4": "GNN-Instat", "LSTM": "LSTM", "NWM": "NWM"}  # names in figures and tables; M0.. stay as keys in code and CSVs
+DISPLAY = {"M0": "GNN", "M1": "GNN-noIns", "M2": "GNN-noMP", "M4": "GNN-Instant", "LSTM": "LSTM", "NWM": "NWM"}  # names in figures and tables; M0.. stay as keys in code and CSVs
 LABEL = dict(DISPLAY, NWM="NWM (reference)")
 
 
@@ -55,7 +56,7 @@ mtext.Text.set_text = _typo_set_text  # every text drawn by a Section 5 figure g
 
 
 def pretty(text):
-    """Replace the model keys M0, M1, M2, M4 in a display string by their names (GNN, GNN-noIns, GNN-noMP, GNN-Instat)."""
+    """Replace the model keys M0, M1, M2, M4 in a display string by their names (GNN, GNN-noIns, GNN-noMP, GNN-Instant)."""
     return re.sub(r"\bM([0124])\b", lambda m: DISPLAY["M" + m.group(1)], text)
 
 NESTED, HEADWATER = "#C62828", "#1F78B4"

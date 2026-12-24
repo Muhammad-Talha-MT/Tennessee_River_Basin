@@ -63,7 +63,7 @@ def grid(rows, name, label_fn):
                 order = np.argsort(np.abs(d[ok]))  # largest differences on top
                 sub = t[ok].iloc[order]
                 ax.scatter(sub.x, sub.y, c=np.clip(d[ok][order], -LIM, LIM), cmap=cmap, norm=norm, s=9, edgecolor="#000000", lw=0.25, zorder=3)
-                ax.text(0.985, 0.03, f"{int((d[ok] > 0).sum())}/{int(ok.sum())}", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5)
+                ax.text(0.985, 0.03, f"{int((d[ok] > 0).sum())}/{int(ok.sum())}", transform=ax.transAxes, ha="right", va="bottom", fontsize=7)
             ax.set_xlim(x0 - pad, x1 + pad)
             ax.set_ylim(y0 - pad, y1 + pad)
             ax.set_aspect("equal")
